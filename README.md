@@ -14,6 +14,8 @@ Personal project
 | [TanStack Form](https://tanstack.com/form/latest)     | Headless form library              |
 | [TanStack Query](https://tanstack.com/query/latest)   | Data fetching & state managment    |
 | [TanStack Router](https://tanstack.com/router/latest) | File-based routing                 |
+| [SQLite](https://sqlite.org/)                         | Embedded db, `bun:sqlite`          |
+| [Drizzle](https://orm.drizzle.team/)                  | ORM                                |
 | [Zod](https://zod.dev/)                               | Schema validation                  |
 | [shadcn/ui](https://ui.shadcn.com/)                   | Accessible component primitives    |
 | [TailwindCSS](https://tailwindcss.com/)               | CSS framework                      |

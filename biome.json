@@ -12,7 +12,8 @@
       "!**/dist",
       "!**/node_modules",
       "!**/.turbo",
-      "!**/routeTree.gen.ts"
+      "!**/routeTree.gen.ts",
+      "!**/drizzle/meta"
     ]
   },
   "formatter": {

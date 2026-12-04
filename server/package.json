@@ -1,6 +1,6 @@
 {
   "name": "server",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "private": true,
   "type": "module",
   "exports": {
@@ -9,16 +9,21 @@
   "scripts": {
     "dev": "bun --watch --env-file=../.env src/index.ts",
     "start": "bun --env-file=../.env src/index.ts",
+    "db:generate": "bun --env-file=../.env x drizzle-kit generate",
+    "db:check": "bun --env-file=../.env x drizzle-kit check",
+    "db:migrate": "bun --env-file=../.env src/db/cli/run.migration.ts",
     "typecheck": "tsc --noEmit",
     "test": "bun test --env-file=../.env --pass-with-no-tests",
     "clean": "rm -rf .turbo node_modules *.tsbuildinfo"
   },
   "dependencies": {
+    "drizzle-orm": "^0.45.4",
     "hono": "^4.13.22",
     "modules": "workspace:*"
   },
   "devDependencies": {
     "@types/bun": "^1.4.5",
+    "drizzle-kit": "^0.31.11",
     "typescript": "^7.0.2"
   }
 }

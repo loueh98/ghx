@@ -9,6 +9,11 @@ build
 *.tsbuildinfo
 .tanstack
 
+# db
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+
 # dependencies
 node_modules
 
