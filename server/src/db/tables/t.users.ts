@@ -6,7 +6,14 @@ import {
   sqliteTable,
   text,
 } from "drizzle-orm/sqlite-core"
-import { countryCode, passwordHash, tokenHash, unixTime } from "modules/server"
+import {
+  countryCode,
+  email,
+  passwordHash,
+  tokenHash,
+  unixTime,
+  username,
+} from "modules/server"
 import { col, raw, rawCountryCodes } from "../sql/raw"
 
 const time = {
@@ -30,6 +37,23 @@ export const users = sqliteTable(
       .default(sql`(unixepoch())`),
   },
   (t) => [
+    check(
+      "users_email_ck",
+      sql`${col(t.email)} = trim(lower(${col(t.email)}))
+          and length(${col(t.email)}) between ${raw(email.len.min)} and ${raw(email.len.max)}
+          and length(${col(t.email)}) - length(replace(${col(t.email)}, '@', '')) = 1
+          and instr(${col(t.email)}, ' ') = 0
+          and ${col(t.email)} glob '${email.glob}'`
+    ),
+    check(
+      "users_username_ck",
+      sql`length(${col(t.username)}) between ${raw(username.len.min)} and ${raw(username.len.max)}
+          and ${col(t.username)} glob '*[a-z]*'
+          and ${col(t.username)} not glob '*[^a-z0-9_]*'
+          and ${col(t.username)} not glob '_*'
+          and ${col(t.username)} not glob '*_'
+          and instr(${col(t.username)}, '__') = 0`
+    ),
     check(
       "users_password_hash_ck",
       sql`length(${col(t.passwordHash)}) between ${raw(passwordHash.len.min)} and ${raw(passwordHash.len.max)}

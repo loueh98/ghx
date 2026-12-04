@@ -1,11 +1,19 @@
 import { z } from "zod"
-import { zCountryCode, zId, zPasswordHash, zTimestamp, zTokenHash } from "./zod"
+import {
+  zCountryCode,
+  zEmail,
+  zId,
+  zPasswordHash,
+  zTimestamp,
+  zTokenHash,
+  zUsername,
+} from "./zod"
 
 export const userRowSchema = z.strictObject({
   id: zId,
   name: z.string(),
-  email: z.email(),
-  username: z.string(),
+  email: zEmail,
+  username: zUsername,
   passwordHash: zPasswordHash,
   countryCode: zCountryCode.nullable(),
   aviKey: z.string().nullable(),
