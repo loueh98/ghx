@@ -6,7 +6,13 @@ import {
   sqliteTable,
   text,
 } from "drizzle-orm/sqlite-core"
-import { col } from "../sql/raw"
+import { countryCode, unixTime } from "modules/server"
+import { col, raw, rawCountryCodes } from "../sql/raw"
+
+const time = {
+  min: unixTime.range.min,
+  max: unixTime.range.max,
+} as const
 
 export const users = sqliteTable(
   "users",
@@ -23,7 +29,18 @@ export const users = sqliteTable(
       .notNull()
       .default(sql`(unixepoch())`),
   },
-  (t) => [check("users_admin_ck", sql`${col(t.admin)} in (0, 1)`)]
+  (t) => [
+    check(
+      "users_country_code_ck",
+      sql`${col(t.countryCode)} glob '${raw(countryCode.glob)}'
+          and ${col(t.countryCode)} in (${rawCountryCodes})`
+    ),
+    check("users_admin_ck", sql`${col(t.admin)} in (0, 1)`),
+    check(
+      "users_created_at_ck",
+      sql`${col(t.createdAt)} between ${raw(time.min)} and ${raw(time.max)}`
+    ),
+  ]
 )
 
 export const userSessions = sqliteTable(
@@ -39,6 +56,15 @@ export const userSessions = sqliteTable(
     expiresAt: integer({ mode: "number" }).notNull(),
   },
   (t) => [
+    check(
+      "user_sessions_created_at_ck",
+      sql`${col(t.createdAt)} between ${raw(time.min)} and ${raw(time.max)}`
+    ),
+    check(
+      "user_sessions_expires_at_ck",
+      sql`${col(t.expiresAt)} between ${raw(time.min)} and ${raw(time.max)}
+          and ${col(t.expiresAt)} > ${col(t.createdAt)}`
+    ),
     index("user_sessions_user_id_idx").on(t.userId),
     index("user_sessions_expires_at_idx").on(t.expiresAt),
   ]

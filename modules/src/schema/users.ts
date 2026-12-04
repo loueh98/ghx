@@ -1,5 +1,5 @@
 import { z } from "zod"
-import { zId } from "./zod"
+import { zCountryCode, zId, zTimestamp } from "./zod"
 
 export const userRowSchema = z.strictObject({
   id: zId,
@@ -7,10 +7,10 @@ export const userRowSchema = z.strictObject({
   email: z.email(),
   username: z.string(),
   passwordHash: z.string(),
-  countryCode: z.string().nullable(),
+  countryCode: zCountryCode.nullable(),
   aviKey: z.string().nullable(),
   admin: z.boolean(),
-  createdAt: z.int().positive(),
+  createdAt: zTimestamp,
 })
 
 export type UserRow = z.infer<typeof userRowSchema>
@@ -18,8 +18,8 @@ export type UserRow = z.infer<typeof userRowSchema>
 export const userSessionSchema = z.strictObject({
   tokenHash: z.string(),
   userId: userRowSchema.shape.id,
-  createdAt: z.int().positive(),
-  expiresAt: z.int().positive(),
+  createdAt: zTimestamp,
+  expiresAt: zTimestamp,
 })
 
 export type UserSession = z.infer<typeof userSessionSchema>
